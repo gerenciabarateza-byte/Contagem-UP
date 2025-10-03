@@ -1,0 +1,1121 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; 
+}
+
+body {
+    font-family: 'Century Gothic', Arial, sans-serif;
+    background: 
+        linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 25%, #1a1a1a 50%, #2d2d2d 75%, #1a1a1a 100%),
+        repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.02) 10px, rgba(255,255,255,0.02) 20px);
+    background-size: cover;
+    color: #333;
+    line-height: 1.6;
+    min-height: 100vh;
+    /* Definindo a fonte aqui, ela será herdada pela maioria dos elementos */
+}
+
+.app-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: rgba(255, 255, 255, 0.95);
+    min-height: 100vh;
+    box-shadow: 0 0 30px rgba(0,0,0,0.3);
+}
+
+.app-header {
+    background: linear-gradient(135deg, #000 0%, #333 100%);
+    color: white;
+    padding: 30px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.app-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 10px,
+        rgba(255,255,255,0.05) 10px,
+        rgba(255,255,255,0.05) 20px
+    );
+    pointer-events: none;
+}
+
+.header-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+}
+
+.header-logo {
+    flex-shrink: 0;
+}
+
+.header-logo img {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(255,255,255,0.1);
+    transition: transform 0.3s ease;
+}
+
+.header-logo img:hover {
+    transform: scale(1.05);
+}
+
+.header-text {
+    flex: 1;
+    text-align: center;
+}
+
+.header-text h1 {
+    font-size: 3em;
+    font-weight: bold;
+    margin-bottom: 15px;    
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    letter-spacing: 2px;
+    line-height: 1.2;
+}
+
+.header-text h2 {
+    font-size: 1.3em;
+    font-weight: normal;
+    opacity: 0.9;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+    font-style: italic;
+}
+
+.main-content {
+    padding: 40px;
+    background: rgba(255,255,255,0.98);
+}
+
+/* Estilo base para seções e cards */
+.form-section {
+    padding: 30px;
+    border-radius: 15px;
+    border: 2px solid #e9ecef;
+    margin-bottom: 30px;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #333;
+    font-size: 1.1em;    
+}
+
+.form-control {
+    width: 100%;
+    padding: 15px 18px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: all 0.3s;    
+    background: rgba(255,255,255,0.9);
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #000;
+    box-shadow: 0 0 0 3px rgba(0,0,0,0.1);
+    background: #fff;
+}
+
+.hotel-input {
+    font-size: 18px;
+    font-weight: 500;
+}
+
+/* Base para cards/painéis */
+.card-base {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.update-registration-section {
+    margin-bottom: 35px;
+}
+
+/* Título de seção unificado */
+.section-title {
+    color: #000;
+    margin-bottom: 25px;
+    font-size: 1.5em;
+    border-bottom: 3px solid #000;
+    padding-bottom: 12px;
+}
+
+.radio-group {
+    margin-bottom: 25px;
+}
+
+.radio-options {
+    display: flex;
+    gap: 40px;
+    margin-top: 15px;
+}
+
+.radio-label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.radio-label:hover {
+    color: #666;
+}
+
+.radio-label input[type="radio"] {
+    margin-right: 12px;
+    transform: scale(1.3);
+}
+
+.registration-fields {
+    margin-top: 25px;
+    padding-top: 25px;
+    border-top: 2px solid #ddd;
+    background: rgba(255,255,255,0.7);
+    padding: 25px;
+    border-radius: 10px;
+}
+
+.registration-fields.hidden {
+    display: none;
+}
+
+.registration-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 25px;
+}
+
+@media (min-width: 768px) {
+    .registration-grid {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+}
+
+.table-container {
+    overflow-x: auto;
+    margin-bottom: 35px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+.inventory-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+}
+
+.inventory-table th {
+    background: linear-gradient(135deg, #000 0%, #333 100%);
+    color: white;
+    padding: 18px 15px;
+    text-align: left;
+    font-weight: bold;
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.inventory-table td {
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+    vertical-align: middle;    
+}
+
+.inventory-table tbody tr:hover {
+    background-color: #f8f9fa;
+    transform: scale(1.01);
+    transition: all 0.2s;
+}
+
+.product-name {
+    font-weight: 600;
+    color: #333;
+}
+
+.product-code {
+    color: #007bff;
+    font-size: 13px;
+    background: #f8f9fa;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+}
+
+.product-code:hover {
+    background: #007bff;
+    color: white;
+    transform: scale(1.05);
+    border-color: #0056b3;
+}
+
+.stock-input {
+    width: 90px;
+    padding: 10px 12px;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+.stock-input:focus {
+    outline: none;
+    border-color: #000;
+    box-shadow: 0 0 0 3px rgba(0,0,0,0.1);
+}
+
+.additional-sections {
+    display: grid;
+    gap: 30px;
+    margin-bottom: 35px;
+}
+
+@media (min-width: 768px) {
+    .additional-sections {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+}
+
+.section-card {    
+    padding: 25px;
+    border-radius: 12px;
+    border: 2px solid #e9ecef;    
+}
+
+.section-card h4 {
+    color: #000;
+    margin-bottom: 18px;
+    font-size: 1.2em;
+    font-weight: bold;    
+}
+
+.section-textarea {
+    width: 100%;
+    height: 120px;
+    padding: 15px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    resize: vertical;    
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+.section-textarea:focus {
+    outline: none;
+    border-color: #000;
+    box-shadow: 0 0 0 3px rgba(0,0,0,0.1);
+}
+
+.button-section {
+    text-align: center;
+    padding: 40px 0;
+    border-top: 3px solid #eee;
+    background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%);
+    border-radius: 0 0 12px 12px;
+}
+
+.top-button-container {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* Estilo base para todos os botões */
+.btn {
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.3s;
+    margin: 0 10px 15px 10px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #000 0%, #333 100%);
+    padding: 18px 50px;
+    font-size: 18px;
+    letter-spacing: 2px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #333 0%, #555 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+}
+
+.btn:active {
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #666 0%, #888 100%);
+    padding: 12px 25px;
+    font-size: 14px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+}
+
+.btn-secondary:hover {
+    background: linear-gradient(135deg, #555 0%, #777 100%);
+    transform: translateY(-1px);
+}
+
+.btn-print {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    padding: 15px 40px;
+    font-size: 16px;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+}
+
+.btn-print:hover {
+    background: linear-gradient(135deg, #218838 0%, #1e7e34 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
+}
+
+.loading {
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+.status-message {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;    
+    font-weight: bold;    
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.status-success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 2px solid #c3e6cb;
+}
+
+.status-error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 2px solid #f5c6cb;
+}
+
+/* Modal Styles - OTIMIZADO PARA NÃO PRECISAR DE ROLAGEM */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.8);
+    animation: fadeIn 0.3s;
+    overflow: hidden;
+}
+
+.modal-content {
+    background-color: #fff;
+    margin: 2vh auto;
+    padding: 0;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 800px;
+    max-height: 96vh;
+    position: relative;
+    animation: slideIn 0.3s;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-header {
+    background: linear-gradient(135deg, #000 0%, #333 100%);
+    color: white;
+    padding: 15px 25px;
+    border-radius: 15px 15px 0 0;
+    flex-shrink: 0;
+}
+.modal-header h2 {
+    margin: 0;
+    font-size: 1.3em;
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 1;
+    margin-top: -3px;
+}
+
+.close:hover,
+.close:focus {
+    color: white;
+    transform: scale(1.1);
+}
+
+.modal-body {
+    padding: 20px;
+    flex: 1;
+    overflow: hidden;
+    display: flex;
+    gap: 20px;
+}
+
+.modal-image-section {
+    flex: 0 0 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-image {
+    width: 100%;
+    max-width: 350px;
+    height: auto;
+    max-height: 350px;
+    object-fit: contain;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.modal-details-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.product-details {
+    text-align: left;
+}
+
+.product-details h3 {
+    color: #000;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+    font-size: 1.3em;
+}
+
+.detail-item {
+    margin-bottom: 15px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.detail-label {
+    font-weight: bold;
+    color: #333;
+    margin-right: 10px;
+    font-size: 1.1em;
+}
+
+.detail-value {
+    color: #666;
+    font-size: 1.1em;
+}
+
+/* Print Styles */
+.print-form {
+    display: none;
+}
+
+.print-page {
+    width: 210mm;
+    padding: 10mm;
+    margin: 0;
+    font-size: 10px;
+    line-height: 1.2;
+    box-sizing: border-box;
+}
+
+.print-header {
+    text-align: center;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #000;
+    padding-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.print-header h1 {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 2px;    
+}
+
+.print-header h2 {
+    font-size: 12px;
+    margin-bottom: 2px;    
+}
+
+.print-header p {
+    font-size: 9px;
+    font-style: italic;
+}
+
+.print-field {
+    margin-bottom: 6px;
+    font-size: 10px;
+}
+
+.print-field strong {
+    font-weight: bold;
+}
+
+.print-underline {
+    border-bottom: 1px solid #000;
+    display: inline-block;
+    min-width: 150px;
+    margin-left: 5px;
+}
+
+.print-checkbox-line {
+    margin: 8px 0;
+}
+
+.print-checkbox {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border: 2px solid #000;
+    margin-right: 5px;
+    vertical-align: middle;
+}
+
+.print-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0;
+    font-size: 9px;
+}
+
+.print-table th,
+.print-table td {
+    border: 1px solid #000;
+    padding: 3px;
+    text-align: left;
+}
+
+.print-table th {
+    background-color: #f0f0f0;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 8px;
+}
+
+.print-table .quantity-cell {
+    width: 20mm;
+    height: 8mm;
+    text-align: center;
+}
+
+.print-section {
+    margin: 8px 0;
+}
+
+.print-section h4 {
+    font-size: 10px;
+    font-weight: bold;
+    margin-bottom: 3px;    
+}
+
+.print-text-area {
+    border: 1px solid #000;
+    min-height: 45mm;
+    width: 100%;
+    margin-bottom: 5px;
+}
+
+.print-footer {
+    margin-top: 10px;
+    font-size: 8px;
+    text-align: center;
+    border-top: 1px solid #000;
+    padding-top: 5px;    
+}
+
+.print-signature-line {
+    display: inline-block;
+    border-bottom: 1px solid #000;
+    width: 80px;
+    margin: 0 5px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideIn {
+    from { 
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to { 
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+    .app-container {
+        margin: 0;
+    }
+
+    .main-content {
+        padding: 25px;
+    }
+
+    .header-content {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .header-text h1 {
+        font-size: 2.2em;
+    }
+    .header-logo img { width: 100px; height: 100px; }
+
+    .header-text h2 {
+        font-size: 1.1em;
+    }
+
+    .radio-options {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .additional-sections {
+        grid-template-columns: 1fr;
+    }
+
+    .inventory-table {
+        font-size: 14px;
+    }
+
+    .inventory-table th,
+    .inventory-table td {
+        padding: 12px 10px;
+    }
+
+    .modal-content {
+        width: 95%;
+        margin: 1vh auto;
+        max-height: 98vh;
+    }
+
+    .modal-body {
+        padding: 15px;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .modal-image-section {
+        flex: none;
+    }
+
+    .product-image {
+        max-height: 250px;
+    }
+
+    .modal-details-section {
+        flex: none;
+    }
+
+    .btn-primary,
+    .btn-print {
+        display: block;
+        width: 90%;
+        margin: 10px auto;
+        padding: 15px;
+    }
+}
+
+/* Print Form Styles - ATTACH */
+.print-form-container {
+    display: none;
+}
+
+.print-form-container.show-print {
+    /*display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: white;
+    z-index: 10000;
+    overflow: auto;*/
+    display: none;
+}
+
+.print-page {
+    /*width: 210mm;
+    height: 260mm;
+    background: #fff;
+    box-sizing: border-box;
+    margin: 0 auto;
+    padding: 10mm;
+    font-size: 14px;
+    overflow: hidden;*/
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0 auto;
+    font-size: 12px;
+}
+
+.print-header {
+    margin-bottom: 15px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #000;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.print-header-logo img {
+    width: 65px;
+    height: 65px;
+}
+
+.print-header-text {
+    flex: 1;
+    text-align: left;
+}
+
+.print-header-text h1 {
+    font-size: 26px;
+    font-weight: bold;
+    margin: 0 0 4px 0;
+}
+
+.print-header-text h2 {
+    font-size: 16px;
+    margin: 0 0 2px 0;
+}
+
+.print-header-text p {
+    font-size: 13px;
+    font-style: italic;
+    margin-bottom: 4px;
+}
+
+.print-form-section {
+    margin-top: 15px;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.form-underline {
+    border-bottom: 1px solid #000;
+    display: inline-block;
+    min-width: 1500px;
+    margin-left: 8px;
+}
+
+.print-registration-section {
+    display: flex;
+    gap: 15px;
+    font-size: 13px;
+    margin-bottom: 12px;
+    align-items: baseline;
+    flex-wrap: nowrap;
+    justify-content: start;
+}
+
+.print-registration-field {
+    display: flex;
+    align-items: baseline; 
+    gap: 6px;
+}
+
+.print-section-title {
+    font-size: 15px;
+    font-weight: bold;
+    margin-bottom: 6px;
+    border-bottom: 2px solid #222;
+    padding-bottom: 2px;
+    text-align: left;
+}
+
+.form-underline {
+    border-bottom: 1.5px solid #000;
+    display: inline-block;
+    flex-grow: 1;
+    min-width: 120px;
+}
+
+.print-products-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.print-product-card {
+    border: 2px solid #222;
+    border-radius: 4px;
+    padding: 6px;
+    min-height: 75px;
+    background: #fff;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    page-break-inside: avoid;
+}
+
+.print-product-header {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 3px;
+    width: 100%;
+}
+
+.print-product-image {
+    width: 75px;
+    height: 75px;
+    border-radius: 6px;
+    background: #fafafa;
+    border: 2px solid #bbb;
+    object-fit: contain;
+}
+
+.print-product-info {
+    flex: 1;
+    font-size: 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.print-product-name {
+    font-weight: bold;
+    font-size: 13px;
+    color: #222;
+}
+
+.print-product-code {
+    font-weight: bold;
+    font-size: 11px;
+    color: #fff;
+    background: #232323;
+    padding: 3px 7px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-bottom: 2px;
+}
+
+.print-product-compatibility {
+    font-size: 10px;
+    color: #444;
+    font-style: italic;
+    margin-top: 3px;
+    max-width: 120px;
+}
+
+.print-product-row-bottom {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 0;
+    margin-left: 0;
+}
+
+.print-stock-label {
+    font-size: 10px;
+    font-weight: bold;
+    color: #222;
+}
+
+.print-stock-input {
+    border: 2px solid #222;
+    width: 35px;
+    height: 18px;
+    border-radius: 4px;
+    background: #fff;
+    text-align: center;
+    font-size: 11px;
+    font-weight: bold;
+    color: #222;
+    padding: 0;
+    margin: 0;
+}
+
+.print-observations-section {
+    border: 2px solid #232323;
+    min-height: 140px;
+    background: #fff;
+    border-radius: 6px;
+    margin-top: 6px;
+    width: 100%;
+}
+
+.print-observations-header {
+    background: #e9e9e9;
+    padding: 5px 12px;
+    font-weight: bold;
+    font-size: 12px;
+    text-transform: uppercase;
+    border-bottom: 1px solid #aaa;
+    border-radius: 4px 4px 0 0;
+}
+
+.print-observations-content {
+    padding: 12px;
+    min-height: 20px;
+    font-size: 11px;
+    color: #222;
+}
+
+.print-signature-section {
+    margin-top: 40px;
+    font-size: 12px;
+    text-align: center;
+    /*border-top: 2px solid #222;*/
+    padding-top: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.print-signature-line {
+    display: inline-block;
+    border-bottom: 1px solid #111;
+    width: 300px;
+    margin: 0 20px;
+}
+
+.auto-datetime {
+    font-weight: bold;
+    color: #000;
+    background: #f0f0f0;
+    padding: 2px 6px;
+    border-radius: 2px;
+    font-size: 10px;
+}
+
+.print-footer {
+    margin-top: 8px;
+    font-size: 9px;
+    text-align: center;
+    color: #777;
+    border-top: 1px solid #ccc;
+    padding-top: 4px;
+}
+
+.close-print-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    z-index: 10001;
+    font-weight: bold;
+}
+
+@media print {
+    /* --- 1. Reset e Definição da Página --- */
+    @page {
+        size: A4;
+        margin: 0;
+    }
+
+    body {
+        margin: 0 !important;
+    }
+
+    /* --- 2. Lógica de Visibilidade --- */
+    
+    /* Esconde a aplicação principal e botões que não devem ser impressos */
+    .app-container,
+    .close-print-btn {
+        display: none !important;
+    }
+
+    /* Esconde todos os elementos por padrão */
+    body * {
+        visibility: hidden;
+    }
+
+    /* Mostra APENAS o container de impressão e seus filhos */
+    .print-form-container.show-print,
+    .print-form-container.show-print * {
+        visibility: visible;
+    }
+
+    /* --- 3. Layout do Conteúdo de Impressão --- */
+    
+    .print-form-container.show-print {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        display: block !important;
+    }
+
+    .print-page {
+        width: 100%;
+        height: auto;
+        margin: 0;
+        padding: 10mm !important; /* Define a "margem" interna da folha */
+        border: none;
+        box-shadow: none;
+        box-sizing: border-box;
+
+        /* Controle de quebra de página (sintaxe moderna) */
+        break-after: avoid;
+        break-before: avoid;
+    }
+    
+    /* --- 4. Travas de Segurança (Hacks) --- */
+    
+    /* Força a remoção da 2ª página em diante (para evitar folhas em branco) */
+    .print-page:nth-of-type(n+2) {
+        display: none !important;
+    }
+}
